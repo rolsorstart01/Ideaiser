@@ -1,0 +1,22 @@
+rules_version = '2';
+// Ideaiser Firestore rules (owner-scoped). Deploy with: firebase deploy --only firestore:rules
+// isPro / role can only be changed by a trusted server or by an admin in the Firebase console.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.isPro == false
+        && request.resource.data.role == 'user'
+        && request.resource.data.analysisCount == 0;
+      // Users may only change their own analysis counter, and only upwards.
+      allow update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['analysisCount'])
+        && request.resource.data.analysisCount >= resource.data.analysisCount;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
