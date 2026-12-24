@@ -18,8 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (pricingGrid) pricingGrid.style.opacity = "0.7";
         } else {
             if (proBtn) {
-                proBtn.innerText = "Upgrade to Pro";
-                proBtn.disabled = false;
+                proBtn.innerText = "Pro coming soon";
+                proBtn.disabled = true;
                 proBtn.classList.remove('pro-active');
             }
             if (pricingGrid) pricingGrid.style.opacity = "1";
@@ -50,38 +50,13 @@ document.addEventListener('DOMContentLoaded', () => {
     window.initPayments(authService);
 });
 
-// Mocking initPayments globally for now to avoid breaking existing Razorpay calls
-window.initPayments = function (authService) {
+// Pro purchases are paused: payments were not verified on a server, so the
+// upgrade could be granted without a real payment. Turn this back on once
+// the server-side verification in the security pull request is live.
+window.initPayments = function () {
     const proBtn = document.getElementById('proPlanBtn');
-    const RAZORPAY_KEY_ID = 'rzp_live_RuaMsQ3mGUXGtH';
-
-    if (proBtn) {
-        proBtn.addEventListener('click', () => {
-            if (authService.isPro()) return;
-
-            if (!authService.getCurrentUser()) {
-                document.getElementById('authModal').classList.remove('hidden');
-                alert("Please log in or sign up first to secure your Pro membership! 🚀");
-                return;
-            }
-
-            const options = {
-                "key": RAZORPAY_KEY_ID,
-                "amount": "50000",
-                "currency": "INR",
-                "name": "Ideaiser Pro",
-                "description": "3 Months Special Offer",
-                "handler": async function (response) {
-                    await authService.incrementAnalysis(); // Mocking upgrade here
-                    // Ideally call a backend function or update specific field
-                    alert("Welcome to Pro! (Mock Success) ✨");
-                    localStorage.setItem('ideaiser_pro', 'true');
-                    location.reload();
-                },
-                "theme": { "color": "#667eea" }
-            };
-            const rzp = new Razorpay(options);
-            rzp.open();
-        });
+    if (proBtn && !proBtn.classList.contains('pro-active')) {
+        proBtn.innerText = "Pro coming soon";
+        proBtn.disabled = true;
     }
-}
+};
