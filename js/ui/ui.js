@@ -1,3 +1,4 @@
+import { escapeHtml } from '../services/sanitize.js';
 import { CortexEngine } from '../engine/cortex.js';
 
 export class UIController {
@@ -69,7 +70,8 @@ export class UIController {
         this.els.results.scrollIntoView({ behavior: 'smooth' });
 
         // 2. Run Analysis
-        const data = await this.coach.analyze(ideaText);
+        // The idea text is echoed into the results HTML, so escape it first.
+        const data = await this.coach.analyze(escapeHtml(ideaText.slice(0, 5000)));
 
         // 3. Replay Thoughts
         const log = document.getElementById('thoughtLog');
