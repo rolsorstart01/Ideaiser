@@ -1,5 +1,6 @@
 import { initAuth } from './services/auth.js';
 import { UIController } from './ui/ui.js';
+import { initAccountSettings } from './services/account.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -32,6 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Initialize Interactions
     new UIController(authService);
+    initAccountSettings();
 
     // Initialize Gradients
     const svg = document.querySelector('.score-ring');

@@ -52,6 +52,10 @@
     }
     </script>
 
+    <!-- Security: GitHub Pages cannot send HTTP headers, so these are set with meta tags.
+         HSTS, X-Frame-Options/frame-ancestors and X-Content-Type-Options need a host that supports headers. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://checkout.razorpay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://api.razorpay.com https://lumberjack.razorpay.com; frame-src https://ideaiser.firebaseapp.com https://accounts.google.com https://api.razorpay.com https://checkout.razorpay.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Ideaiser | AI Business Idea Coach</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,6 +197,11 @@
                         <span>Analyzing your idea...</span>
                     </div>
                 </button>
+                <p class="ai-disclosure" style="margin-top:12px;font-size:0.8rem;opacity:0.75;">
+                    How this works: scores and suggestions are generated automatically by Ideaiser&rsquo;s built-in
+                    analysis engine, which runs in your browser. Your idea text is not sent to an AI provider. Results are
+                    estimates for inspiration only and are not financial, legal or investment advice.
+                </p>
             </section>
 
             <!-- Results Section (Hidden Initially) -->
@@ -494,6 +503,19 @@
                             </div>
                         </section>
 
+                        <!-- Privacy Section -->
+                        <section class="settings-section">
+                            <div class="section-header">
+                                <span class="section-icon">🔒</span>
+                                <h3>Your Data &amp; Privacy</h3>
+                            </div>
+                            <p class="plan-details">Download a copy of your data, or permanently delete your account and profile.</p>
+                            <div class="plan-actions">
+                                <button id="exportDataBtn" class="action-btn primary sm">Download my data</button>
+                                <button id="deleteAccountBtn" class="action-btn danger-outline sm">Delete my account</button>
+                            </div>
+                        </section>
+
                         <!-- Preferences Section -->
                         <section class="settings-section">
                             <div class="section-header">
@@ -544,10 +566,10 @@
         <footer class="footer">
             <p>Built with ✨ by Ideaiser • Helping Entrepreneurs Turn Ideas into Reality</p>
             <div class="legal-links">
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="terms.html">Terms & Conditions</a>
-                <a href="refund.html">Refund & Cancellation</a>
-                <a href="contact.html">Contact Us</a>
+                <a href="legal/privacy.html">Privacy Policy</a>
+                <a href="legal/terms.html">Terms & Conditions</a>
+                <a href="legal/refund.html">Refund & Cancellation</a>
+                <a href="legal/contact.html">Contact Us</a>
                 <a href="#" id="footerSettingsLink" class="footer-link">Account Settings</a>
             </div>
         </footer>
